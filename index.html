@@ -638,10 +638,13 @@
       if (!descricao || isNaN(valor) || valor <= 0 || !data) return;
 
       await sb.from('transacoes').insert([{ tipo, descricao, valor, categoria, data, ordem: 0, pago: false }]);
+      
       document.getElementById('tx-desc').value = '';
       document.getElementById('tx-valor').value = '';
       closeTxModal();
       loadData();
+
+    }
 
     
       async function togglePaid(id, checked) {
